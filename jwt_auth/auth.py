@@ -158,8 +158,26 @@ class JWTAuth:
 		return token
 
 	def is_valid_token(self, token: str) -> bool:
-		keys: list[Any] = self.get_public_keys()
 		secret: str = str(self.settings.get_password("jwt_private_secret"))
+
+		# CHIPS Cleanroom SSO: HS256 shared-secret token minted by the CHIPS app.
+		if getattr(self.settings, "algorithm", "RS256") == "HS256":
+			if token.startswith("Bearer "):
+				token = token[7:]
+			try:
+				self.claims = jwt.decode(
+					token,
+					key=secret,
+					algorithms=["HS256"],
+					audience="cleanroom",  # must match CHIPS token `aud`
+					issuer="chips",  # must match CHIPS token `iss`
+				)
+				return True
+			except Exception:
+				return False
+
+		# Default: RS256 via JWKS public keys (Cloudflare Access, etc.)
+		keys: list[Any] = self.get_public_keys()
 		valid_token: bool = False
 		for key in keys:
 			try:

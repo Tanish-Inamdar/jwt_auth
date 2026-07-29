@@ -8,6 +8,7 @@
   "parameters_section",
   "enabled",
   "enable_user_reg",
+  "algorithm",
   "jwt_header",
   "jwks_url",
   "jwt_private_secret",
@@ -21,6 +22,13 @@
   {
    "fieldname": "parameters_section",
    "fieldtype": "Section Break"
+  },
+  {
+   "default": "RS256",
+   "fieldname": "algorithm",
+   "fieldtype": "Select",
+   "label": "Algorithm",
+   "options": "RS256\nHS256"
   },
   {
    "fieldname": "jwt_header",

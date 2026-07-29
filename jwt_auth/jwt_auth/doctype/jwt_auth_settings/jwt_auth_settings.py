@@ -14,6 +14,7 @@ class JWTAuthSettings(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+		algorithm: DF.Literal["RS256", "HS256"]
 		enable_login: DF.Check
 		enable_user_reg: DF.Check
 		enabled: DF.Check
